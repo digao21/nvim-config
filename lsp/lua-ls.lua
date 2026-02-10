@@ -1,0 +1,1 @@
+/home/rodrigolm/git/nvim-lspconfig/lsp/lua_ls.lua
