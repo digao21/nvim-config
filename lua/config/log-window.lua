@@ -48,9 +48,11 @@ local function open_window()
   -- Open the persistent floating window
   win = vim.api.nvim_open_win(buf, true, {
       split = 'right',
+      win = -1,
       width = 80
   })
 
+  vim.wo[win].winfixbuf = true
   vim.api.nvim_win_set_cursor(win, { #lines, 0 })
 
   -- Set option to close the float easily with 'q'
