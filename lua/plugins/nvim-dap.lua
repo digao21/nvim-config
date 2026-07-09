@@ -17,8 +17,10 @@ return {
         {"<leader>db", "<cmd>DapToggleBreakpoint<cr>", mode = {"n"}, desc = "Toggles a breakpoint"}
     },
     config = function()
+        local dap, dapui = require("dap"), require("dapui")
+
         -- Node
-        require("dap").adapters["pwa-node"] = {
+        dap.adapters["pwa-node"] = {
             type = "server",
             host = "localhost",
             port = "${port}",
@@ -29,12 +31,29 @@ return {
             }
         }
 
+        dap.adapters["local-lua"] = {
+            type = "executable",
+            command = "node",
+            args = {
+                -- REQ: update path
+                "/home/rodrigolm/.app/dap/local-lua-debugger-vscode/extension/debugAdapter.js"
+            },
+            enrich_config = function(config, on_config)
+                if not config["extensionPath"] then
+                    local c = vim.deepcopy(config)
+                    -- REQ: update path
+                    c.extensionPath = "/home/rodrigolm/.app/dap/local-lua-debugger-vscode/"
+                    on_config(c)
+                else
+                    on_config(config)
+                end
+            end
+        }
+
         -- Changing icons
         vim.fn.sign_define('DapBreakpoint', {text='🔴', texthl='', linehl='', numhl=''})
         vim.fn.sign_define('DapBreakpointRejected', {text='⚪', texthl='', linehl='', numhl=''})
         vim.fn.sign_define('DapStopped', {text='🟡', texthl='', linehl='', numhl=''})
-
-        local dap, dapui = require("dap"), require("dapui")
 
         dapui.setup()
         dap.listeners.before.attach.dapui_config = function()

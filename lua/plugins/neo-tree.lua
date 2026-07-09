@@ -9,7 +9,7 @@ return {
     },
     lazy = false, -- neo-tree will lazily load itself
     keys = {
-        {'<leader>o', '<cmd>Neotree toggle<cr>', mode = {'n'}, desc = 'Open / Close Neotree file explorer'}
+        {'<leader>f', '<cmd>Neotree toggle<cr>', mode = {'n'}, desc = 'Open / Close Neotree file explorer'}
     }
   }
 }

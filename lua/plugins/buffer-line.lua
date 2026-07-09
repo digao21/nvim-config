@@ -1,5 +1,6 @@
 return {
     'akinsho/bufferline.nvim',
+    dir = "~/git/bufferline.nvim",
     version = "*",
     lazy = false,
     opts = {

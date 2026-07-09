@@ -9,7 +9,8 @@ return {
     "nvim-treesitter/nvim-treesitter",
 
     -- Adapters
-    "nvim-neotest/neotest-jest"
+    "nvim-neotest/neotest-jest",
+    "nvim-neotest/neotest-plenary"
   },
 
   keys = {
@@ -21,7 +22,7 @@ return {
   },
 
   config = function()
-    require("nvim-treesitter").install {"javascript", "typescript"}
+    require("nvim-treesitter").install {"javascript", "typescript", "lua"}
 
     require("neotest").setup({
       adapters = {
@@ -37,6 +38,9 @@ return {
           end,
           isTestFile = require("neotest-jest.jest-util").defaultIsTestFile,
         }),
+        require("neotest-plenary")({
+            min_init = "./tests/minimal_init.lua"
+        })
       }
     })
   end,
