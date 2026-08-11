@@ -6,7 +6,9 @@ local function append_and_scroll_to_bottom(buf_id, win_id, new_lines)
     return
   end
 
-  if (type(new_lines) == 'string') then new_lines = { new_lines } end
+  if (type(new_lines) == 'string') then
+    new_lines = vim.split(new_lines, "\n")
+  end
 
   vim.bo[buf_id].modifiable = true
   vim.api.nvim_buf_set_lines(buf_id, -1, -1, false, new_lines)
